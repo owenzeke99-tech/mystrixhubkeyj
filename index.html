@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mystrix Hub Key</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ff299d;--pink2:#ff69c5}
+body{
+ min-height:100vh;display:flex;justify-content:center;
+ align-items:center;overflow:hidden;
+ font-family:Inter,sans-serif;color:white;background:#08050b
+}
+.bg{
+ position:fixed;inset:0;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 0%,#6c12452d,transparent 55%),#08050b
+}
+.grid{
+ position:absolute;inset:0;
+ background-image:linear-gradient(#ff299d0b 1px,transparent 1px),linear-gradient(90deg,#ff299d0b 1px,transparent 1px);
+ background-size:45px 45px;animation:gridmove 15s linear infinite
+}
+@keyframes gridmove{to{background-position:45px 45px}}
+.orb{
+ position:absolute;width:280px;height:280px;border-radius:50%;
+ filter:blur(100px);background:#ff168b35;
+ animation:float 8s ease-in-out infinite alternate
+}
+.orb.one{top:-120px;left:-100px}
+.orb.two{bottom:-140px;right:-100px;background:#8b22ff35;animation-delay:2s}
+@keyframes float{to{transform:translate(100px,100px) scale(1.4)}}
+.particle{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#ff69c5;box-shadow:0 0 12px #ff299d;
+ animation:rise linear infinite
+}
+@keyframes rise{
+ from{transform:translateY(110vh);opacity:0}
+ 20%{opacity:1}
+ to{transform:translateY(-10vh);opacity:0}
+}
+
+/* LOADING */
+.loader{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;background:#08050b;
+ transition:opacity .8s,visibility .8s
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-logo{
+ width:100px;height:100px;border:2px solid var(--pink);
+ border-radius:28px;display:grid;place-items:center;
+ font-family:Orbitron;font-size:57px;font-weight:900;
+ background:linear-gradient(145deg,#ff299d45,#160813);
+ box-shadow:0 0 25px #ff299d66;
+ animation:logopulse 1.2s infinite alternate
+}
+@keyframes logopulse{to{transform:scale(1.08) rotate(5deg);box-shadow:0 0 60px #ff299d}}
+.loader h2{font-family:Orbitron;letter-spacing:6px;font-size:17px;margin-top:25px;color:#ff69c5}
+.loader p{font-size:10px;color:#777;margin-top:10px;letter-spacing:3px}
+.loadline{width:190px;height:4px;background:#25101e;border-radius:10px;margin-top:25px;overflow:hidden}
+.loadline span{display:block;width:40%;height:100%;background:linear-gradient(90deg,#ff299d,#ffb2df);animation:loading 1.1s ease-in-out infinite}
+@keyframes loading{from{transform:translateX(-120%)}to{transform:translateX(350%)}}
+
+/* MENU */
+.container{
+ position:relative;z-index:2;width:91%;max-width:410px;
+ padding:30px 25px 24px;border-radius:25px;
+ background:linear-gradient(145deg,#160c16ed,#0b080fee);
+ border:1px solid #ff299d55;
+ box-shadow:0 0 60px #ff299d18,0 20px 80px #000;
+ animation:appear 1s ease,cardglow 4s infinite alternate
+}
+@keyframes appear{from{opacity:0;transform:translateY(50px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cardglow{to{border-color:#ff299da0;box-shadow:0 0 60px #ff299d30,0 20px 80px #000}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{
+ width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+ font-family:Orbitron;font-weight:900;font-size:22px;
+ background:linear-gradient(140deg,#ff299d,#94145f);
+ box-shadow:0 0 20px #ff299d55
+}
+.brand-name{font-family:Orbitron;font-size:12px;letter-spacing:1px}
+.brand-name span{color:#ff4eaf}
+.online{
+ font-size:9px;color:#ff80c8;padding:7px 10px;
+ border-radius:20px;background:#ff299d15;border:1px solid #ff299d44
+}
+.online i{
+ display:inline-block;width:6px;height:6px;border-radius:50%;
+ background:#ff299d;box-shadow:0 0 10px #ff299d;margin-right:5px;
+ animation:blink 1s infinite
+}
+@keyframes blink{50%{opacity:.2}}
+.hero{text-align:center;margin:12px 0 25px}
+.main-logo{
+ width:88px;height:88px;margin:auto;border-radius:26px;
+ position:relative;display:grid;place-items:center;
+ font-family:Orbitron;font-size:54px;font-weight:900;
+ background:linear-gradient(145deg,#ff299d,#8e155a);
+ box-shadow:0 0 35px #ff299d66,inset 0 2px 12px #ffffff40;
+ animation:floatlogo 3s ease-in-out infinite
+}
+.main-logo:before,.main-logo:after{
+ content:"";position:absolute;inset:-7px;
+ border:1px solid #ff69c577;border-radius:31px;
+ animation:ring 3s linear infinite
+}
+.main-logo:after{inset:-14px;border-style:dashed;animation-duration:8s;animation-direction:reverse}
+@keyframes ring{to{transform:rotate(360deg)}}
+@keyframes floatlogo{50%{transform:translateY(-7px)}}
+.hero h1{font-family:Orbitron;font-size:23px;letter-spacing:2px;margin-top:22px;text-shadow:0 0 20px #ff299d66}
+.hero h1 span{color:#ff4eaf}
+.hero p{color:#89808a;font-size:10px;letter-spacing:2px;margin-top:9px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#ff299d77,transparent);margin:20px 0}
+
+/* TIMER */
+.timer-row{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:11px 12px;margin-bottom:19px;
+ border:1px solid #71304e;border-radius:12px;
+ background:linear-gradient(100deg,#ff299d12,#110912);
+}
+.timer-left{display:flex;align-items:center;gap:9px}
+.clock{
+ width:29px;height:29px;border-radius:9px;
+ display:grid;place-items:center;
+ background:#ff299d20;color:#ff69c5;font-size:15px;
+ animation:clockglow 2s infinite alternate
+}
+@keyframes clockglow{to{box-shadow:0 0 15px #ff299d88}}
+.timer-label{font-size:9px;color:#a99aa5;letter-spacing:1px}
+.timer-value{
+ font-family:Orbitron;font-size:14px;font-weight:700;
+ color:#ff75c4;letter-spacing:1px;
+ text-shadow:0 0 12px #ff299d66
+}
+
+/* KEY */
+.key-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.key-heading label{font-size:10px;letter-spacing:1.5px;font-weight:700;color:#f6c3df}
+.key-heading span{font-size:9px;color:#ff69c5}
+.keybox{
+ display:flex;align-items:center;gap:7px;background:#08060a;
+ border:1px solid #79304f;border-radius:12px;padding:7px;transition:.3s
+}
+.keybox:focus-within{border-color:#ff299d;box-shadow:0 0 20px #ff299d25}
+.keybox input{
+ min-width:0;flex:1;background:transparent;border:0;outline:none;
+ color:#ff9dce;font-size:10px;padding:10px 5px
+}
+.copy{
+ border:0;border-radius:9px;padding:11px 13px;
+ background:linear-gradient(135deg,#ff299d,#b41a70);
+ color:white;font-weight:800;font-size:10px;cursor:pointer;
+ transition:.3s;box-shadow:0 0 15px #ff299d33
+}
+.copy:hover{transform:scale(1.06);box-shadow:0 0 25px #ff299d99}
+.copy:active{transform:scale(.94)}
+
+/* COPY BUTTON */
+.copy-main{
+ width:100%;margin-top:17px;border:1px solid #ff70bd;
+ padding:15px;border-radius:12px;color:white;
+ font-size:12px;font-weight:800;letter-spacing:2px;
+ background:linear-gradient(100deg,#a81563,#ff299d,#b21c70);
+ background-size:200% 100%;cursor:pointer;
+ position:relative;overflow:hidden;transition:.35s;
+ animation:buttonshine 4s infinite;
+ box-shadow:0 6px 25px #ff299d30
+}
+@keyframes buttonshine{50%{background-position:100% 0}}
+.copy-main:before{
+ content:"";position:absolute;top:-100%;left:-40%;
+ width:30%;height:300%;background:#ffffff40;
+ transform:rotate(25deg);animation:sweep 3s infinite
+}
+@keyframes sweep{to{left:150%}}
+.copy-main:hover{transform:translateY(-3px);box-shadow:0 10px 35px #ff299d66}
+.copy-main:active{transform:scale(.97)}
+.status{display:flex;justify-content:center;gap:7px;margin-top:20px;font-size:9px;color:#8d8290}
+.status b{color:#ff69b7}
+.footer{text-align:center;color:#514550;font-size:9px;margin-top:23px;letter-spacing:1px}
+.toast{
+ position:fixed;z-index:30;bottom:30px;left:50%;
+ transform:translate(-50%,30px);background:#1c101a;
+ border:1px solid #ff299d;color:white;padding:13px 20px;
+ border-radius:12px;font-size:11px;opacity:0;transition:.3s;
+ box-shadow:0 0 25px #ff299d33;pointer-events:none
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+
+<body>
+<div class="bg">
+ <div class="grid"></div>
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+</div>
+
+<div class="loader" id="loader">
+ <div class="loader-logo">M</div>
+ <h2>MYSTRIX HUB</h2>
+ <p>INITIALIZING SYSTEM...</p>
+ <div class="loadline"><span></span></div>
+</div>
+
+<div class="container">
+ <div class="top">
+  <div class="brand">
+   <div class="brand-icon">M</div>
+   <div class="brand-name">MYSTRIX <span>HUB</span></div>
+  </div>
+  <div class="online"><i></i> ONLINE</div>
+ </div>
+
+ <div class="hero">
+  <div class="main-logo">M</div>
+  <h1>MYSTRIX <span>HUB</span></h1>
+  <p>PREMIUM ACCESS SYSTEM</p>
+ </div>
+
+ <div class="divider"></div>
+
+ <div class="timer-row">
+  <div class="timer-left">
+   <div class="clock">◷</div>
+   <div class="timer-label">KEY REFRESH IN</div>
+  </div>
+  <div class="timer-value" id="timer">24:00:00</div>
+ </div>
+
+ <div class="key-heading">
+  <label>YOUR ACCESS KEY</label>
+  <span>✦ 24H KEY</span>
+ </div>
+
+ <div class="keybox">
+  <input id="key" readonly>
+  <button class="copy" onclick="copyKey()">COPY</button>
+ </div>
+
+ <button class="copy-main" onclick="copyKey()">
+  ✦ &nbsp; COPY KEY
+ </button>
+
+ <div class="status">
+  <b>● SYSTEM ACTIVE</b><span>•</span>
+  <span>AUTO KEY REFRESH</span>
+ </div>
+ <div class="footer">MYSTRIX HUB © 2026 • ALL RIGHTS RESERVED</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PREFIX="MystrixHubKey";
+const DURATION=24*60*60*1000;
+
+function randomPart(length){
+ const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+ let result="";
+ const values=new Uint32Array(length);
+ crypto.getRandomValues(values);
+ for(let i=0;i<length;i++){
+  result+=chars[values[i]%chars.length];
+ }
+ return result;
+}
+
+function newKey(){
+ return PREFIX+randomPart(48);
+}
+
+function getData(){
+ let data;
+ try{
+  data=JSON.parse(localStorage.getItem("mystrix_key_data"));
+ }catch(e){data=null}
+
+ if(!data || !data.key || !data.expires || !data.key.startsWith(PREFIX) || data.expires<=Date.now()){
+  data={
+   key:newKey(),
+   expires:Date.now()+DURATION
+  };
+  localStorage.setItem("mystrix_key_data",JSON.stringify(data));
+ }
+ return data;
+}
+
+let data=getData();
+
+function updateKey(){
+ if(Date.now()>=data.expires){
+  data={
+   key:newKey(),
+   expires:Date.now()+DURATION
+  };
+  localStorage.setItem("mystrix_key_data",JSON.stringify(data));
+  showToast("KEY MỚI ĐÃ ĐƯỢC TẠO!");
+ }
+ document.getElementById("key").value=data.key;
+}
+
+function updateTimer(){
+ const remaining=Math.max(0,data.expires-Date.now());
+ const hours=Math.floor(remaining/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
+
+ document.getElementById("timer").textContent=
+  String(hours).padStart(2,"0")+":"+
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
+
+ if(remaining<=0)updateKey();
+}
+
+function copyKey(){
+ const key=data.key;
+ const fallback=()=>{
+  const input=document.getElementById("key");
+  input.select();
+  input.setSelectionRange(0,9999);
+  try{
+   document.execCommand("copy");
+   showToast("KEY COPIED SUCCESSFULLY!");
+  }catch(e){
+   showToast("HÃY SAO CHÉP KEY THỦ CÔNG!");
+  }
+ };
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(key)
+   .then(()=>showToast("KEY COPIED SUCCESSFULLY!"))
+   .catch(fallback);
+ }else fallback();
+}
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+// PARTICLES
+for(let i=0;i<45;i++){
+ const p=document.createElement("div");
+ p.className="particle";
+ p.style.left=Math.random()*100+"%";
+ p.style.animationDuration=(5+Math.random()*12)+"s";
+ p.style.animationDelay=(-Math.random()*15)+"s";
+ document.querySelector(".bg").appendChild(p);
+}
+
+updateKey();
+updateTimer();
+
+setInterval(()=>{
+ updateKey();
+ updateTimer();
+},250);
+
+// LOADING
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  document.getElementById("loader").classList.add("hide");
+ },1800);
+});
+
+// Đồng bộ nếu mở nhiều tab
+window.addEventListener("storage",e=>{
+ if(e.key==="mystrix_key_data"){
+  data=getData();
+  updateKey();
+  updateTimer();
+ }
+});
+</script>
+</body>
+</html>
